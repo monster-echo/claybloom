@@ -331,7 +331,7 @@ if cmake_path and "max-page-size=16384" not in open(cmake_path).read():
     open(cmake_path, "w").write(cm)
 PY
 # 3b. Enforce extractNativeLibs="false" in AndroidManifest.xml (Android 16KB page size compliance)
-for mf in "$ANDROID_PROJ/app/AndroidManifest.xml" "$ANDROID_PROJ/instantapp/AndroidManifest.xml"; do
+for mf in "$NATIVE_DIR/app/AndroidManifest.xml" "$NATIVE_DIR/instantapp/AndroidManifest.xml"; do
   if [ -f "$mf" ]; then
     sed -i '' 's/android:extractNativeLibs="true"/android:extractNativeLibs="false"/g' "$mf"
   fi
